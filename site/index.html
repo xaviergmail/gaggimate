@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>GaggiMate flasher: official and preview builds</title>
+    <meta name="description" content="Install official or preview GaggiMate firmware over USB from your browser." />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="esp-web-tools/install-button.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>GaggiMate flasher</h1>
+      <p>Install GaggiMate firmware over USB, straight from this page.</p>
+      <p class="muted">
+        This page isn't run by the GaggiMate project. Stable and Nightly are unchanged copies of the
+        <a href="https://github.com/jniebuhr/gaggimate/releases">official releases</a>. Previews are built from the
+        <a href="https://github.com/xaviergmail/gaggimate/branches">branches of xaviergmail/gaggimate</a>.
+      </p>
+      <p id="status" role="status">Loading the builds…</p>
+
+      <form hidden>
+        <fieldset>
+          <legend>1. Choose a build</legend>
+          <div id="official"></div>
+          <div id="previews" hidden>
+            <h2>Previews</h2>
+            <p class="muted">Unfinished changes to try out. Expect more bugs than in the official builds.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Choose your device</legend>
+          <label class="option">
+            <input type="radio" name="device" value="display" checked />
+            <strong>Display</strong>
+            <span>The touchscreen.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="device" value="headless" />
+            <strong>Headless</strong>
+            <span>For setups without a screen, controlled from the web interface.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="device" value="controller" />
+            <strong>Controller</strong>
+            <span>The board inside the machine. Unplug the machine from the wall before you open it.</span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Choose how to install it</legend>
+          <label class="option">
+            <input type="radio" name="mode" value="update" checked />
+            <strong>Update</strong>
+            <span id="can-update">Keeps what's on the device: Wi-Fi settings, profiles and shot history.</span>
+            <span id="cannot-update" hidden>Not possible with this build: it stores its data somewhere else.</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="mode" value="install" />
+            <strong>Fresh install</strong>
+            <span>Erases the device first. For a new device, or to start over.</span>
+          </label>
+        </fieldset>
+
+        <esp-web-install-button>
+          <button slot="activate" type="button">Connect and install</button>
+        </esp-web-install-button>
+        <p id="erase-hint" class="muted">If the installer asks about erasing the device, leave the box unticked to keep your data.</p>
+
+        <h2>Good to know</h2>
+        <ul>
+          <li>Use a USB cable that carries data, and pick the device when the browser asks.</li>
+          <li>
+            Device not in the list, or the install won't start? Unplug it, hold its BOOT button (marked BOOT or SW1) while you plug
+            it back in, then try again.
+          </li>
+          <li>
+            To leave a preview, update to Stable or Nightly on this page. An update offered by the display itself also replaces the
+            preview with an official build.
+          </li>
+        </ul>
+      </form>
+    </main>
+
+    <footer class="muted">
+      <p>
+        <a href="https://github.com/jniebuhr/gaggimate">GaggiMate</a> is made by jniebuhr and contributors and licensed under
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The installer is
+        <a href="https://github.com/esphome/esp-web-tools">ESP Web Tools</a>.
+        <a href="https://github.com/xaviergmail/gaggimate/tree/flasher">Source of this page</a>.
+        <span id="refreshed"></span>
+      </p>
+    </footer>
+
+    <template id="build">
+      <label class="option">
+        <input type="radio" name="build" />
+        <strong></strong>
+        <span></span>
+      </label>
+    </template>
+  </body>
+</html>

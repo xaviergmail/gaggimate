@@ -1,0 +1,132 @@
+name: Flasher site
+
+on:
+  push:
+    branches: [flasher]
+  # GitHub only runs the triggers below while flasher is the fork's default branch.
+  workflow_run: # the official test bench runs on every push to a firmware branch
+    workflows: [OTA test bench]
+    types: [requested]
+  delete:
+  schedule: # new official releases and nightly builds
+    - cron: '23 * * * *'
+  workflow_dispatch: # publishes the site again even if nothing changed
+
+permissions:
+  contents: read
+
+concurrency: # a run that had to wait plans with the newest state
+  group: flasher
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      previews: ${{ steps.plan.outputs.previews }}
+      changed: ${{ steps.plan.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: plan
+        run: ./flasher.py plan >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.changed == 'true' && needs.plan.outputs.previews != '[]'
+    name: Build ${{ matrix.preview.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        preview: ${{ fromJSON(needs.plan.outputs.previews) }}
+    steps:
+      - id: built
+        uses: actions/cache@v6
+        with:
+          path: out
+          key: firmware-v1-${{ matrix.preview.sha }} # raise v1 after changing the build steps
+
+      # Like the official pr-flash.yml, plus the headless firmware.
+      - uses: actions/checkout@v7
+        if: steps.built.outputs.cache-hit != 'true'
+        with:
+          ref: ${{ matrix.preview.sha }}
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/cache@v6
+        if: steps.built.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.platformio/.cache
+          key: flasher-pio
+      - uses: actions/setup-python@v7
+        if: steps.built.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v7
+        if: steps.built.outputs.cache-hit != 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build
+        if: steps.built.outputs.cache-hit != 'true'
+        run: |
+          pip install --upgrade platformio
+          # The firmware counts its version from the official tags, which a fork doesn't have.
+          git fetch --quiet https://github.com/jniebuhr/gaggimate 'refs/tags/v*:refs/tags/v*'
+          ./scripts/build_webui.sh
+          mkdir -p out
+          git describe --tags --dirty --match 'v*' > out/version.txt
+          pio run -e controller -e display -e display-headless
+          while read -r env prefix; do
+            for part in bootloader partitions firmware; do
+              cp ".pio/build/$env/$part.bin" "out/$prefix-$part.bin"
+            done
+          done <<< $'controller board\ndisplay display\ndisplay-headless display-headless'
+          pio run -e display -t buildfs # last, because another run can empty .pio/build
+          cp .pio/build/display/littlefs.bin out/display-filesystem.bin
+          cp .pio/build/display/littlefs.bin out/display-headless-filesystem.bin
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.preview.id }}
+          path: out
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: [plan, build]
+    # A branch that doesn't build is marked on the site, it doesn't hold back the rest.
+    if: ${{ !cancelled() && needs.plan.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v8
+        with:
+          path: previews
+      - run: ./flasher.py site previews _site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEWS: ${{ needs.plan.outputs.previews }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
