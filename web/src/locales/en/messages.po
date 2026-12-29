@@ -6065,6 +6065,10 @@ msgstr "Turn off at target"
 msgid "Turn on at start, off at target"
 msgstr "Turn on at start, off at target"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+msgstr "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "UART (Roundtrip: {lat} ms, Resends: {rtx})"
 msgstr "UART (Roundtrip: {lat} ms, Resends: {rtx})"
@@ -6522,6 +6526,10 @@ msgstr "Water tank low"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "Weak"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Weak Signal Mode"
+msgstr "Weak Signal Mode"
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

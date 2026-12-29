@@ -11,12 +11,33 @@ static constexpr char LOG_TAG[] = "WifiStaWd";
 extern "C" uint8_t rc11BSchedTbl[72], rc11GSchedTbl[156], rc11NSchedTbl[168];
 
 // The driver tries a packet 7 times at 802.11g/n speeds, then 25 times at 5.5 Mbps with the short preamble. A router that barely
-// hears the display catches the long preamble more often, so fall back to that.
-static void preferLongPreamble(uint8_t *table, size_t size) {
-    for (size_t step = 0; step < size; step += 12)
-        for (size_t pair = step; pair < step + 8; pair += 2)
-            if (table[pair] >= WIFI_PHY_RATE_2M_S && table[pair] <= WIFI_PHY_RATE_11M_S)
-                table[pair] -= WIFI_PHY_RATE_2M_S - WIFI_PHY_RATE_2M_L;
+// hears the display catches the long preamble more often, so fall back to that. In weak signal mode, start with it: some routers
+// never hear the faster speeds, and trying those first only costs time.
+static void tuneTries(uint8_t *table, size_t size, bool weakSignal) {
+    for (size_t step = 0; step < size; step += 12) {
+        for (size_t pair = step; pair < step + 8; pair += 2) {
+            uint8_t &speed = table[pair];
+            if (weakSignal && speed <= WIFI_PHY_RATE_MCS7_SGI)
+                speed = WIFI_PHY_RATE_5M_L;
+            else if (speed >= WIFI_PHY_RATE_2M_S && speed <= WIFI_PHY_RATE_11M_S)
+                speed -= WIFI_PHY_RATE_2M_S - WIFI_PHY_RATE_2M_L;
+        }
+    }
+}
+
+static bool weakSignal = false;
+
+// Arduino starts the driver from one place only, so the speeds and the bundling (A-MPDU) are always set together. That matters:
+// the driver hangs when it has to bundle packets at an 802.11b speed.
+extern "C" esp_err_t __real_esp_wifi_init(const wifi_init_config_t *config);
+extern "C" esp_err_t __wrap_esp_wifi_init(const wifi_init_config_t *config) {
+    tuneTries(rc11BSchedTbl, sizeof(rc11BSchedTbl), weakSignal);
+    tuneTries(rc11GSchedTbl, sizeof(rc11GSchedTbl), weakSignal);
+    tuneTries(rc11NSchedTbl, sizeof(rc11NSchedTbl), weakSignal);
+    wifi_init_config_t changed = *config;
+    if (weakSignal)
+        changed.ampdu_tx_enable = 0;
+    return __real_esp_wifi_init(&changed);
 }
 
 void WifiStaWatchdogPlugin::setup(Controller *c, PluginManager *pluginManager) {
@@ -26,9 +47,7 @@ void WifiStaWatchdogPlugin::setup(Controller *c, PluginManager *pluginManager) {
     lastConnectedMs = millis();
     lastReassocMs = 0;
 
-    preferLongPreamble(rc11BSchedTbl, sizeof(rc11BSchedTbl));
-    preferLongPreamble(rc11GSchedTbl, sizeof(rc11GSchedTbl));
-    preferLongPreamble(rc11NSchedTbl, sizeof(rc11NSchedTbl));
+    weakSignal = settings.isWifiWeakSignal(); // plugins are set up before Wi-Fi starts
 
     // Suspend during OTA: a forced WiFi.begin() mid-download would brick the
     // pull.  NetworkWatchdog already gates its WiFi.reconnect() the same way.

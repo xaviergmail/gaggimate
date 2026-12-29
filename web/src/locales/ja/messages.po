@@ -6065,6 +6065,10 @@ msgstr "目標でオフ"
 msgid "Turn on at start, off at target"
 msgstr "開始時にオン、目標でオフ"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+msgstr "ディスプレイが接続されているのにページの読み込みが遅い場合は、オンにしてください。弱い接続でも届きやすい、より古く低速な速度で送信します。"
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "UART (Roundtrip: {lat} ms, Resends: {rtx})"
 msgstr "UART（往復: {lat} ms、再送: {rtx}）"
@@ -6522,6 +6526,10 @@ msgstr "水タンクの残量低下"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "弱"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Weak Signal Mode"
+msgstr "弱い信号モード"
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

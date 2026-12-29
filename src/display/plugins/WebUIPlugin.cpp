@@ -608,6 +608,8 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) const {
                 settings->setWifi11n(parseBoolArg(request->arg("wifi11n")));
             if (request->hasArg("wifiRandomMac"))
                 settings->setWifiRandomMac(parseBoolArg(request->arg("wifiRandomMac")));
+            if (request->hasArg("wifiWeakSignal"))
+                settings->setWifiWeakSignal(parseBoolArg(request->arg("wifiWeakSignal")));
             if (request->hasArg("setupStep"))
                 settings->setSetupStep(request->arg("setupStep"));
             if (request->hasArg("setupDone"))
@@ -829,6 +831,7 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) const {
     doc["wifiTxPower"] = settings.getWifiTxPower();
     doc["wifi11n"] = settings.isWifi11n();
     doc["wifiRandomMac"] = settings.isWifiRandomMac();
+    doc["wifiWeakSignal"] = settings.isWifiWeakSignal();
     doc["mdnsName"] = settings.getMdnsName();
     doc["temperatureOffset"] = String(settings.getTemperatureOffset());
     doc["pressureOffset"] = String(settings.getPressureOffset());

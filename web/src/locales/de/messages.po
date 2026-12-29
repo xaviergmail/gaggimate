@@ -6065,6 +6065,10 @@ msgstr "Beim Ziel ausschalten"
 msgid "Turn on at start, off at target"
 msgstr "Beim Start ein-, beim Ziel ausschalten"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+msgstr "Schalte dies ein, wenn Seiten langsam laden, obwohl das Display verbunden ist. Es sendet dann mit einer älteren, langsameren Geschwindigkeit, die bei schwacher Verbindung öfter ankommt."
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "UART (Roundtrip: {lat} ms, Resends: {rtx})"
 msgstr "UART (Roundtrip: {lat} ms, Wiederholungen: {rtx})"
@@ -6522,6 +6526,10 @@ msgstr "Wassertank fast leer"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "Schwach"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Weak Signal Mode"
+msgstr "Modus für schwaches Signal"
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

@@ -6065,6 +6065,10 @@ msgstr "Apagar al alcanzar el objetivo"
 msgid "Turn on at start, off at target"
 msgstr "Encender al inicio, apagar al alcanzar el objetivo"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+msgstr "Actívalo si las páginas cargan despacio aunque la pantalla esté conectada. Entonces envía a una velocidad más antigua y lenta, que llega más a menudo con una conexión débil."
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "UART (Roundtrip: {lat} ms, Resends: {rtx})"
 msgstr "UART (Ida y vuelta: {lat} ms, Reenvíos: {rtx})"
@@ -6522,6 +6526,10 @@ msgstr "Depósito de agua bajo"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "Débil"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Weak Signal Mode"
+msgstr "Modo de señal débil"
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

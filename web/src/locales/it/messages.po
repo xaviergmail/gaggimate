@@ -6069,6 +6069,10 @@ msgstr "Spegni all'obiettivo"
 msgid "Turn on at start, off at target"
 msgstr "Accendi all'avvio, spegni all'obiettivo"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+msgstr "Attivalo se le pagine si caricano lentamente anche se il display è connesso. Il display trasmette allora a una velocità più vecchia e più lenta, che arriva più spesso quando la connessione è debole."
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "UART (Roundtrip: {lat} ms, Resends: {rtx})"
 msgstr "UART (Andata e ritorno: {lat} ms, Ritrasmissioni: {rtx})"
@@ -6526,6 +6530,10 @@ msgstr "Serbatoio dell'acqua quasi vuoto"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "Debole"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Weak Signal Mode"
+msgstr "Modalità segnale debole"
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

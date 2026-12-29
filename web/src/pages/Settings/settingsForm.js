@@ -6,6 +6,7 @@ export const CHECKBOX_KEYS = [
   'homekit',
   'wifi11n',
   'wifiRandomMac',
+  'wifiWeakSignal',
   'boilerFillActive',
   'smartGrindActive',
   'smartDoseActive',

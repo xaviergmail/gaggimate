@@ -6073,6 +6073,10 @@ msgstr "Desligar ao atingir o alvo"
 msgid "Turn on at start, off at target"
 msgstr "Ligar no início, desligar ao atingir o alvo"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+msgstr "Ative se as páginas carregarem devagar mesmo com a tela conectada. A tela passa a enviar em uma velocidade mais antiga e lenta, que chega mais vezes quando a conexão está fraca."
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "UART (Roundtrip: {lat} ms, Resends: {rtx})"
 msgstr "UART (ida e volta: {lat} ms, reenvios: {rtx})"
@@ -6530,6 +6534,10 @@ msgstr "Reservatório de água baixo"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "Fraco"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Weak Signal Mode"
+msgstr "Modo de sinal fraco"
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"

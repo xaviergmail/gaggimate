@@ -6065,6 +6065,10 @@ msgstr "在目标处关闭"
 msgid "Turn on at start, off at target"
 msgstr "开始时开启，目标处关闭"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Turn this on if pages load slowly even though the display is connected. It then sends at an older, slower speed that gets through a weak connection more often."
+msgstr "如果显示屏已连接但页面加载缓慢，请开启此项。显示屏随后会使用较旧、较慢的速率发送数据，在连接较弱时更容易送达。"
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "UART (Roundtrip: {lat} ms, Resends: {rtx})"
 msgstr "UART（往返：{lat} ms，重发：{rtx}）"
@@ -6522,6 +6526,10 @@ msgstr "水箱水位低"
 #: src/pages/SetupWizard/WifiStep.jsx
 msgid "Weak"
 msgstr "弱"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Weak Signal Mode"
+msgstr "弱信号模式"
 
 #: src/pages/Statistics/components/toolbar/constants.js
 msgctxt "shot source: browser storage"
