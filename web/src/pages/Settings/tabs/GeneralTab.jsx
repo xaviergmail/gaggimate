@@ -526,7 +526,7 @@ export function GeneralTab({
             htmlFor='wifiRandomMac'
             checked={!!formData.wifiRandomMac}
             onChange={onChange('wifiRandomMac')}
-            helpText={t`The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router.`}
+            helpText={t`The display changes its MAC address at every start and whenever it can't get back online, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router.`}
           />
           <ToggleField
             label={t`Weak Signal Mode`}

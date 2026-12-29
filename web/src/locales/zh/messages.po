@@ -5781,8 +5781,8 @@ msgid "The controller reported an error."
 msgstr "控制器报告了错误。"
 
 #: src/pages/Settings/tabs/GeneralTab.jsx
-msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
-msgstr "显示屏每次连接时都使用新的 MAC 地址，以免断线后被路由器阻止。其 IP 地址通常也会改变：如果在路由器中保留了 IP 地址，请关闭此选项。"
+msgid "The display changes its MAC address at every start and whenever it can't get back online, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "显示屏每次启动时以及无法重新连接时都会更换 MAC 地址，以免断线后被路由器阻止。其 IP 地址通常也会改变：如果在路由器中保留了 IP 地址，请关闭此选项。"
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."

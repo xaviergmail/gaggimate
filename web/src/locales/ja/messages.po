@@ -5781,8 +5781,8 @@ msgid "The controller reported an error."
 msgstr "コントローラーがエラーを報告しました。"
 
 #: src/pages/Settings/tabs/GeneralTab.jsx
-msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
-msgstr "接続が切れた後にルーターにブロックされないよう、ディスプレイは接続のたびに新しい MAC アドレスを使用します。通常は IP アドレスも変わるため、ルーターで予約している場合はオフにしてください。"
+msgid "The display changes its MAC address at every start and whenever it can't get back online, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "接続が切れた後にルーターにブロックされないよう、ディスプレイは起動のたびに、また再接続できないときに MAC アドレスを変更します。通常は IP アドレスも変わるため、ルーターで予約している場合はオフにしてください。"
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."

@@ -5781,8 +5781,8 @@ msgid "The controller reported an error."
 msgstr "Le contrôleur a signalé une erreur."
 
 #: src/pages/Settings/tabs/GeneralTab.jsx
-msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
-msgstr "L'écran se connecte à chaque fois avec une nouvelle adresse MAC, pour que votre routeur ne le bloque pas après une connexion perdue. Son adresse IP change généralement aussi : désactivez cette option si vous en avez réservé une dans votre routeur."
+msgid "The display changes its MAC address at every start and whenever it can't get back online, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "L'écran change d'adresse MAC à chaque démarrage et chaque fois qu'il n'arrive pas à se reconnecter, pour que votre routeur ne le bloque pas après une connexion perdue. Son adresse IP change généralement aussi : désactivez cette option si vous en avez réservé une dans votre routeur."
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."
