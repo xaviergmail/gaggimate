@@ -9,7 +9,7 @@ on:
     types: [requested]
   delete:
   schedule: # new official releases and nightly builds
-    - cron: '47 * * * *'
+    - cron: '21 * * * *'
   workflow_dispatch: # publishes the site again even if nothing changed
 
 permissions:
