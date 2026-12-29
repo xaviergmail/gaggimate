@@ -2,7 +2,6 @@
 #include "../core/Controller.h"
 #include "../core/Settings.h"
 #include <WiFi.h>
-#include <algorithm>
 #include <esp_log.h>
 #include <esp_wifi.h>
 
@@ -76,20 +75,15 @@ void WifiStaWatchdogPlugin::retryFromHotspot(unsigned long now) {
         return;
     }
 
-    if (apRetryDelayMs == 0) {
-        apRetryDelayMs = AP_RETRY_FIRST_MS;
+    if (lastApRetryMs == 0)
         lastApRetryMs = now;
-        return;
-    }
-    if (now - lastApRetryMs < apRetryDelayMs)
+    if (now - lastApRetryMs < AP_RETRY_MS)
         return;
     // A join moves the hotspot to the router's channel and takes radio time from the controller link.
     if (controller->isActive() || controller->isAutotuning() || WiFi.softAPgetStationNum() > 0)
         return;
 
     lastApRetryMs = now;
-    apRetryDelayMs = std::min(apRetryDelayMs * 2, AP_RETRY_MAX_MS);
-    ESP_LOGI(LOG_TAG, "On the hotspot; retrying %s (next retry in %lus)", controller->getSettings().getWifiSsid().c_str(),
-             apRetryDelayMs / 1000);
+    ESP_LOGI(LOG_TAG, "On the hotspot; retrying %s", controller->getSettings().getWifiSsid().c_str());
     controller->joinWifi();
 }
