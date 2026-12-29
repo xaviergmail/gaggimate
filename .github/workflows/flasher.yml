@@ -48,7 +48,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: out
-          key: firmware-v1-${{ matrix.preview.sha }} # raise v1 after changing the build steps
+          key: firmware-v2-${{ matrix.preview.sha }} # raise v2 after changing the build steps
 
       # Like the official pr-flash.yml, plus the headless firmware.
       - uses: actions/checkout@v7
@@ -82,17 +82,18 @@ jobs:
           # The firmware counts its version from the official tags, which a fork doesn't have.
           git fetch --quiet https://github.com/jniebuhr/gaggimate 'refs/tags/v*:refs/tags/v*'
           ./scripts/build_webui.sh
-          mkdir -p out
-          git describe --tags --dirty --match 'v*' > out/version.txt
+          out="out/$(git rev-parse HEAD)" # the publish job finds each build by its commit
+          mkdir -p "$out"
+          git describe --tags --dirty --match 'v*' > "$out/version.txt"
           pio run -e controller -e display -e display-headless
           while read -r env prefix; do
             for part in bootloader partitions firmware; do
-              cp ".pio/build/$env/$part.bin" "out/$prefix-$part.bin"
+              cp ".pio/build/$env/$part.bin" "$out/$prefix-$part.bin"
             done
           done <<< $'controller board\ndisplay display\ndisplay-headless display-headless'
           pio run -e display -t buildfs # last, because another run can empty .pio/build
-          cp .pio/build/display/littlefs.bin out/display-filesystem.bin
-          cp .pio/build/display/littlefs.bin out/display-headless-filesystem.bin
+          cp .pio/build/display/littlefs.bin "$out/display-filesystem.bin"
+          cp .pio/build/display/littlefs.bin "$out/display-headless-filesystem.bin"
 
       - uses: actions/upload-artifact@v7
         with:
@@ -121,6 +122,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: previews
+          merge-multiple: true # otherwise the folders depend on how many artifacts there are
       - run: ./flasher.py site previews _site
         env:
           GH_TOKEN: ${{ github.token }}

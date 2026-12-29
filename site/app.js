@@ -46,9 +46,11 @@ function choose(event) {
   installer.manifest = manifests[mode.value];
 }
 
-// A display or headless board that runs GaggiMate says so over USB. An update never has to ask about erasing those.
+// A display or headless board that runs GaggiMate says so over USB, so an update needn't ask about erasing it.
+// If it already runs this version, the installer has to ask after all: its only other offer would be to erase the device.
 installer.overrides = {
-  checkSameFirmware: (manifest, info) => form.elements.mode.value === 'update' && info.firmware === 'GaggiMate',
+  checkSameFirmware: (manifest, info) =>
+    form.elements.mode.value === 'update' && info.firmware === 'GaggiMate' && info.version !== manifest.version,
 };
 
 try {

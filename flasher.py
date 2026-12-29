@@ -2,7 +2,7 @@
 """Plan and assemble the GaggiMate flasher site.
 
 usage: flasher.py plan                 print the branches to build, and whether the live site is out of date
-       flasher.py site PREVIEWS OUT    assemble the site in OUT; PREVIEWS holds one folder of .bin files per built branch
+       flasher.py site PREVIEWS OUT    assemble the site in OUT; PREVIEWS holds a folder of .bin files for each built commit
 """
 import hashlib
 import json
@@ -181,11 +181,11 @@ def preview_build(branch, built, firmware, stable):
     build = {**branch, 'preview': True}
     folder = firmware / branch['id']
     try:
-        shutil.copytree(built / branch['id'], folder)
+        shutil.copytree(built / branch['sha'], folder)
         version = (folder / 'version.txt').read_text().strip()
         return {**build, 'version': version, 'targets': write_manifests(folder, version, stable)}
     except (OSError, KeyError, ValueError) as error:  # one broken branch must not hold back the others
-        print(f'{branch["name"]}: {error}', file=sys.stderr)
+        print(f'::error title=Preview left out::{branch["name"]}: {error}')  # shown on the page of the workflow run
         shutil.rmtree(folder, ignore_errors=True)
         return {**build, 'failed': f'https://github.com/{FORK}/actions/runs/{os.environ.get("GITHUB_RUN_ID")}'}
 
