@@ -22,8 +22,8 @@ class WifiStaWatchdogPlugin : public Plugin {
   private:
     static constexpr unsigned long STA_DOWN_GRACE_MS = 20000;
     static constexpr unsigned long STA_REASSOC_BACKOFF_MS = 30000;
-    // On a weak link only about one try in four gets in, so long gaps would keep the display offline for many minutes.
-    static constexpr unsigned long AP_RETRY_MS = 30000;
+    // On a weak link only about one try in four gets in, and each takes under 10 s, so longer gaps only prolong the outage.
+    static constexpr unsigned long AP_RETRY_MS = 15000;
 
     Controller *controller = nullptr;
     unsigned long lastConnectedMs = 0;

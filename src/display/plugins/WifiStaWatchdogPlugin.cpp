@@ -112,7 +112,10 @@ void WifiStaWatchdogPlugin::retryFromHotspot(unsigned long now) {
 
     if (lastApRetryMs == 0)
         lastApRetryMs = now;
-    if (now - lastApRetryMs < AP_RETRY_MS)
+    // A try that has joined may take up to twice as long: it only waits for its IP address.
+    const unsigned long sinceRetry = now - lastApRetryMs;
+    wifi_ap_record_t ap;
+    if (sinceRetry < AP_RETRY_MS || (sinceRetry < 2 * AP_RETRY_MS && esp_wifi_sta_get_ap_info(&ap) == ESP_OK))
         return;
     // A join moves the hotspot to the router's channel and takes radio time from the controller link.
     if (controller->isActive() || controller->isAutotuning() || WiFi.softAPgetStationNum() > 0)
