@@ -7,12 +7,28 @@
 
 static constexpr char LOG_TAG[] = "WifiStaWd";
 
+// The Wi-Fi driver's lists of what to try for each packet. Each 12-byte step starts with four pairs of speed code and tries.
+extern "C" uint8_t rc11BSchedTbl[72], rc11GSchedTbl[156], rc11NSchedTbl[168];
+
+// The driver tries a packet 7 times at 802.11g/n speeds, then 25 times at 5.5 Mbps with the short preamble. A router that barely
+// hears the display catches the long preamble more often, so fall back to that.
+static void preferLongPreamble(uint8_t *table, size_t size) {
+    for (size_t step = 0; step < size; step += 12)
+        for (size_t pair = step; pair < step + 8; pair += 2)
+            if (table[pair] >= WIFI_PHY_RATE_2M_S && table[pair] <= WIFI_PHY_RATE_11M_S)
+                table[pair] -= WIFI_PHY_RATE_2M_S - WIFI_PHY_RATE_2M_L;
+}
+
 void WifiStaWatchdogPlugin::setup(Controller *c, PluginManager *pluginManager) {
     controller = c;
     const Settings &settings = controller->getSettings();
     armed = settings.getWifiSsid().length() > 0 && settings.getWifiPassword().length() > 0;
     lastConnectedMs = millis();
     lastReassocMs = 0;
+
+    preferLongPreamble(rc11BSchedTbl, sizeof(rc11BSchedTbl));
+    preferLongPreamble(rc11GSchedTbl, sizeof(rc11GSchedTbl));
+    preferLongPreamble(rc11NSchedTbl, sizeof(rc11NSchedTbl));
 
     // Suspend during OTA: a forced WiFi.begin() mid-download would brick the
     // pull.  NetworkWatchdog already gates its WiFi.reconnect() the same way.
