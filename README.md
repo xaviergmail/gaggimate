@@ -15,7 +15,9 @@ This branch only holds the flasher. The firmware is on [`master`](https://github
 - once an hour, for new official releases and nightly builds
 - when you start it by hand from the Actions tab, which always publishes
 
-GitHub only does this by itself while `flasher` is the default branch. It also turns the hourly check off after 60 days without any activity in the repository. The Actions tab has a button to turn it back on.
+All three need `flasher` to be the default branch. If publishing fails, the next hourly check tries again.
+
+GitHub turns the hourly check off after 60 days without any activity in the repository. The Actions tab has a button to turn it back on.
 
 A branch gets a preview when it's ahead of the official `master`, and loses it when it's merged there or deleted. A new preview takes about six minutes to appear, most of it the build. If a branch doesn't build, the site says so and links to the log.
 
