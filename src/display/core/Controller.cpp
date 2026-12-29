@@ -497,6 +497,28 @@ static void applyWifiRadioSettings(const Settings &settings) {
     esp_wifi_set_max_tx_power(settings.getWifiTxPower() * 4); // unit: 0.25 dBm
 }
 
+// Gives the station a new random address. Only the Wi-Fi station changes: Bluetooth and Home Assistant keep the factory address.
+static void randomizeStationMac() {
+    uint8_t mac[6];
+    esp_fill_random(mac, sizeof(mac));
+    mac[0] = (mac[0] & 0xFC) | 0x02; // unicast, locally administered
+    esp_wifi_stop();                 // the driver takes a new address only while the station is off
+    const esp_err_t err = esp_wifi_set_mac(WIFI_IF_STA, mac);
+    esp_wifi_start();
+    if (err == ESP_OK)
+        ESP_LOGI(LOG_TAG, "Station MAC for this join: %02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4],
+                 mac[5]);
+    else
+        ESP_LOGW(LOG_TAG, "Couldn't randomize the station MAC: %s", esp_err_to_name(err));
+}
+
+void Controller::joinWifi() {
+    if (settings.isWifiRandomMac())
+        randomizeStationMac();
+    applyWifiRadioSettings(settings); // restarting the station resets its transmit power
+    WiFi.begin(settings.getWifiSsid(), settings.getWifiPassword());
+}
+
 // Waits for the boot join. Once joined, waits up to twice as long for an IP address rather than leaving the network again.
 static bool waitForWifi(int timeoutSeconds) {
     const int maxAttempts = timeoutSeconds * 2; // one every 500 ms
@@ -567,8 +589,7 @@ void Controller::setupWifi() {
             WiFiEvent_t::ARDUINO_EVENT_WIFI_STA_AUTHMODE_CHANGE);
         WiFi.setScanMethod(WIFI_ALL_CHANNEL_SCAN);
         WiFi.setSortMethod(WIFI_CONNECT_AP_BY_SIGNAL);
-        applyWifiRadioSettings(settings);
-        WiFi.begin(settings.getWifiSsid(), settings.getWifiPassword());
+        joinWifi();
         if (waitForWifi(settings.getWifiConnectTimeout())) {
             ESP_LOGI(LOG_TAG, "Connected to %s with IP address %s", settings.getWifiSsid().c_str(),
                      WiFi.localIP().toString().c_str());

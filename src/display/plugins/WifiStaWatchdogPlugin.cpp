@@ -10,9 +10,8 @@ static constexpr char LOG_TAG[] = "WifiStaWd";
 
 void WifiStaWatchdogPlugin::setup(Controller *c, PluginManager *pluginManager) {
     controller = c;
-    ssid = controller->getSettings().getWifiSsid();
-    pass = controller->getSettings().getWifiPassword();
-    armed = ssid.length() > 0 && pass.length() > 0;
+    const Settings &settings = controller->getSettings();
+    armed = settings.getWifiSsid().length() > 0 && settings.getWifiPassword().length() > 0;
     lastConnectedMs = millis();
     lastReassocMs = 0;
 
@@ -66,7 +65,7 @@ void WifiStaWatchdogPlugin::forceReassoc() {
 
     WiFi.disconnect(false); // reset state machine, keep stored wifi_config_t
     delay(50);
-    WiFi.begin(ssid.c_str(), pass.c_str());
+    controller->joinWifi();
 }
 
 void WifiStaWatchdogPlugin::retryFromHotspot(unsigned long now) {
@@ -90,6 +89,7 @@ void WifiStaWatchdogPlugin::retryFromHotspot(unsigned long now) {
 
     lastApRetryMs = now;
     apRetryDelayMs = std::min(apRetryDelayMs * 2, AP_RETRY_MAX_MS);
-    ESP_LOGI(LOG_TAG, "On the hotspot; retrying %s (next retry in %lus)", ssid.c_str(), apRetryDelayMs / 1000);
-    WiFi.begin(ssid.c_str(), pass.c_str());
+    ESP_LOGI(LOG_TAG, "On the hotspot; retrying %s (next retry in %lus)", controller->getSettings().getWifiSsid().c_str(),
+             apRetryDelayMs / 1000);
+    controller->joinWifi();
 }

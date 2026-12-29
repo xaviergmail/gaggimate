@@ -244,6 +244,7 @@ class Settings {
     int getWifiConnectTimeout() const { return wifiConnectTimeout.get(); } // seconds
     int getWifiTxPower() const { return wifiTxPower.get(); }               // dBm
     bool isWifi11n() const { return wifi11n.get(); }
+    bool isWifiRandomMac() const { return wifiRandomMac.get(); }
     String getMdnsName() const { return mdnsName.get(); }
     bool isHomekit() const { return homekit.get(); }
     bool isVolumetricTarget() const { return volumetricTarget.get(); }
@@ -413,6 +414,7 @@ class Settings {
     void setWifiConnectTimeout(int seconds);
     void setWifiTxPower(int dbm);
     void setWifi11n(bool enabled);
+    void setWifiRandomMac(bool enabled);
     void setMdnsName(const String &mdnsName);
     void setHomekit(bool homekit);
     void setVolumetricTarget(bool volumetric_target);
@@ -553,7 +555,8 @@ class Settings {
     Property<String> wifiApPassword{registry, "wap", ""}; // empty until generated on first start
     Property<int> wifiConnectTimeout{registry, "wifi_ct", DEFAULT_WIFI_CONNECT_TIMEOUT_S};
     Property<int> wifiTxPower{registry, "wifi_txp", DEFAULT_WIFI_TX_POWER_DBM};
-    Property<bool> wifi11n{registry, "wifi_11n", true}; // off = 802.11b/g only
+    Property<bool> wifi11n{registry, "wifi_11n", true};        // off = 802.11b/g only
+    Property<bool> wifiRandomMac{registry, "wifi_rmac", true}; // new station MAC address for every join
     Property<String> mdnsName{registry, "mn", DEFAULT_MDNS_NAME};
     Property<String> savedScale{registry, "ssc", ""};
     Property<String> savedScaleName{registry, "sscn", ""}; // advertised BLE name, shown while the scale is out of range

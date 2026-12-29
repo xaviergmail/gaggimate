@@ -4172,6 +4172,10 @@ msgstr "Rampenziel"
 msgid "Ramp target selection"
 msgstr "Auswahl des Rampenziels"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Randomize MAC Address"
+msgstr "Zufällige MAC-Adresse"
+
 #: src/pages/Statistics/components/MetricsTable.jsx
 msgid "Range"
 msgstr "Bereich"
@@ -5762,6 +5766,10 @@ msgstr "Der Controller ist noch nicht verbunden."
 #: src/app/notifications.js
 msgid "The controller reported an error."
 msgstr "Der Controller hat einen Fehler gemeldet."
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "Das Display verbindet sich jedes Mal mit einer neuen MAC-Adresse, damit dein Router es nach einem Verbindungsabbruch nicht blockiert. Meist ändert sich dabei auch seine IP-Adresse: Schalte dies aus, wenn du im Router eine reserviert hast."
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."

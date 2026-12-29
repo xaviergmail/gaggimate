@@ -26,8 +26,6 @@ class WifiStaWatchdogPlugin : public Plugin {
     static constexpr unsigned long AP_RETRY_MAX_MS = 600000;
 
     Controller *controller = nullptr;
-    String ssid;
-    String pass;
     unsigned long lastConnectedMs = 0;
     unsigned long lastReassocMs = 0;
     unsigned long apRetryDelayMs = 0; // 0 until the AP fallback is first seen

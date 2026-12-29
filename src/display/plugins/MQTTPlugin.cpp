@@ -4,8 +4,19 @@
 #include <ctime>
 #include <display/util/PsramAllocator.h>
 #include <esp_log.h>
+#include <esp_mac.h>
 
 const String LOG_TAG = F("MQTTPlugin");
+
+// Home Assistant knows the display by its factory address. WiFi.macAddress() would return the random one (see
+// Controller::joinWifi()), and every reconnect would show up there as a new device.
+static String deviceId() {
+    uint8_t mac[6];
+    esp_read_mac(mac, ESP_MAC_WIFI_STA);
+    char id[18];
+    snprintf(id, sizeof(id), "%02X_%02X_%02X_%02X_%02X_%02X", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+    return id;
+}
 
 bool MQTTPlugin::connect(Controller *controller) {
     const Settings &settings = controller->getSettings();
@@ -35,8 +46,7 @@ void MQTTPlugin::publishDiscovery(Controller *controller) {
         return;
     const Settings &settings = controller->getSettings();
     const String haTopic = settings.getHomeAssistantTopic();
-    String mac = WiFi.macAddress();
-    mac.replace(":", "_");
+    const String mac = deviceId();
     const char *cmac = mac.c_str();
 
     JsonDocument device(&psramAllocator);
@@ -111,11 +121,8 @@ void MQTTPlugin::publishDiscovery(Controller *controller) {
 void MQTTPlugin::publish(const std::string &topic, const std::string &message) {
     if (!client.connected())
         return;
-    String mac = WiFi.macAddress();
-    mac.replace(":", "_");
-    const char *cmac = mac.c_str();
     char publishTopic[80];
-    snprintf(publishTopic, sizeof(publishTopic), "gaggimate/%s/%s", cmac, topic.c_str());
+    snprintf(publishTopic, sizeof(publishTopic), "gaggimate/%s/%s", deviceId().c_str(), topic.c_str());
 
     ESP_LOGD(LOG_TAG.c_str(), "Publishing %s: %s", publishTopic, message.c_str());
     client.publish(publishTopic, message.c_str());

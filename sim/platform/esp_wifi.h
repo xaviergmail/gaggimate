@@ -15,6 +15,13 @@ typedef struct {
     int8_t rssi;
 } wifi_ap_record_t;
 
+static inline esp_err_t esp_wifi_start(void) { return ESP_OK; }
+static inline esp_err_t esp_wifi_stop(void) { return ESP_OK; }
+static inline esp_err_t esp_wifi_set_mac(wifi_interface_t ifx, const uint8_t mac[6]) {
+    (void)ifx;
+    (void)mac;
+    return ESP_OK;
+}
 static inline esp_err_t esp_wifi_set_protocol(wifi_interface_t ifx, uint8_t protocol_bitmap) {
     (void)ifx;
     (void)protocol_bitmap;

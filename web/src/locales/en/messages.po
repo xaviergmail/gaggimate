@@ -4172,6 +4172,10 @@ msgstr "Ramp Target"
 msgid "Ramp target selection"
 msgstr "Ramp target selection"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Randomize MAC Address"
+msgstr "Randomize MAC Address"
+
 #: src/pages/Statistics/components/MetricsTable.jsx
 msgid "Range"
 msgstr "Range"
@@ -5762,6 +5766,10 @@ msgstr "The controller is not connected yet."
 #: src/app/notifications.js
 msgid "The controller reported an error."
 msgstr "The controller reported an error."
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."

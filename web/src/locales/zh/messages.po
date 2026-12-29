@@ -4172,6 +4172,10 @@ msgstr "渐变目标"
 msgid "Ramp target selection"
 msgstr "渐变目标选择"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Randomize MAC Address"
+msgstr "随机 MAC 地址"
+
 #: src/pages/Statistics/components/MetricsTable.jsx
 msgid "Range"
 msgstr "范围"
@@ -5762,6 +5766,10 @@ msgstr "控制器尚未连接。"
 #: src/app/notifications.js
 msgid "The controller reported an error."
 msgstr "控制器报告了错误。"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "显示屏每次连接时都使用新的 MAC 地址，以免断线后被路由器阻止。其 IP 地址通常也会改变：如果在路由器中保留了 IP 地址，请关闭此选项。"
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."

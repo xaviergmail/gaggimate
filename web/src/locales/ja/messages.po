@@ -4172,6 +4172,10 @@ msgstr "ランプの目標"
 msgid "Ramp target selection"
 msgstr "ランプの目標の選択"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Randomize MAC Address"
+msgstr "MAC アドレスをランダム化"
+
 #: src/pages/Statistics/components/MetricsTable.jsx
 msgid "Range"
 msgstr "範囲"
@@ -5762,6 +5766,10 @@ msgstr "コントローラーはまだ接続されていません。"
 #: src/app/notifications.js
 msgid "The controller reported an error."
 msgstr "コントローラーがエラーを報告しました。"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "接続が切れた後にルーターにブロックされないよう、ディスプレイは接続のたびに新しい MAC アドレスを使用します。通常は IP アドレスも変わるため、ルーターで予約している場合はオフにしてください。"
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."

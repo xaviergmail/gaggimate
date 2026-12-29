@@ -244,6 +244,8 @@ void Settings::setWifiTxPower(int dbm) { wifiTxPower.set(std::clamp(dbm, MIN_WIF
 
 void Settings::setWifi11n(bool enabled) { wifi11n.set(enabled); }
 
+void Settings::setWifiRandomMac(bool enabled) { wifiRandomMac.set(enabled); }
+
 void Settings::setMdnsName(const String &mdnsName) { this->mdnsName.set(mdnsName); }
 
 void Settings::setHomekit(const bool homekit) { this->homekit.set(homekit); }

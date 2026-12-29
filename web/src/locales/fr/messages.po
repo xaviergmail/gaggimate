@@ -4172,6 +4172,10 @@ msgstr "Cible de la rampe"
 msgid "Ramp target selection"
 msgstr "Sélection de la cible de la rampe"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Randomize MAC Address"
+msgstr "Adresse MAC aléatoire"
+
 #: src/pages/Statistics/components/MetricsTable.jsx
 msgid "Range"
 msgstr "Plage"
@@ -5762,6 +5766,10 @@ msgstr "Le contrôleur n'est pas encore connecté."
 #: src/app/notifications.js
 msgid "The controller reported an error."
 msgstr "Le contrôleur a signalé une erreur."
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "The display connects with a new MAC address every time, so your router can't block it after a dropped connection. Its IP address usually changes too: turn this off if you reserved one in your router."
+msgstr "L'écran se connecte à chaque fois avec une nouvelle adresse MAC, pour que votre routeur ne le bloque pas après une connexion perdue. Son adresse IP change généralement aussi : désactivez cette option si vous en avez réservé une dans votre routeur."
 
 #: src/pages/Settings/index.jsx
 msgid "The file contains no known settings."

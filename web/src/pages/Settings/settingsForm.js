@@ -5,6 +5,7 @@ export const CHECKBOX_KEYS = [
   'albaRefillInterlock',
   'homekit',
   'wifi11n',
+  'wifiRandomMac',
   'boilerFillActive',
   'smartGrindActive',
   'smartDoseActive',

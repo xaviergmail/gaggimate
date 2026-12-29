@@ -46,6 +46,9 @@ class Controller {
     void loop();
     void loopLogic();
     void loopControl();
+    // Starts joining the saved network. By default every join uses a new random MAC address, so a router that still holds the
+    // last connection against the display sees a new device.
+    void joinWifi();
     // Leaves the AP fallback once a WifiStaWatchdog retry has joined the saved network. It switches in place instead of
     // restarting: on a weak link the join after a restart can fail, which would bring the hotspot back.
     void switchToStation();
